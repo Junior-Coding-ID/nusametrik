@@ -1,45 +1,80 @@
-# SELAT ATLAS — Malaysia National Statistics Atlas
-
 [![Competition](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539) [![Rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/Junior-Coding-ID/nusametrik/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539) [![Reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/Junior-Coding-ID/nusametrik/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
 
-**SELAT ATLAS** is a static national statistics atlas for Malaysia — *“A nation in sixteen perspectives.”* 2025 Annual Edition. Four pages, thirteen charts, zero external requests, zero tracking.
+# MALAYSIA STATBOOK — National Statistics Portal · 2025 Annual Edition
+
+An original, static national statistics site for Malaysia, built for the
+[make.fun "Make the best national statistics site" bounty](https://make.fun/bounty/best-national-statistics-site-20261126-0539).
+Five chapters, zero network requests, works from `file://` on desktop and phone.
 
 ## What it covers
 
-- **National Overview** — six headline KPIs, real GDP growth 2020–2025, a mini tile cartogram of all sixteen states and federal territories, and three insights computed from the dataset.
-- **Economy** — nominal and real GDP, inflation, unemployment, sector growth 2025 against the 5.2% national benchmark, and the 82.5% services-plus-manufacturing share of GDP.
-- **People & Living** — poverty (6.2% → 5.1%, 2022 → 2024), Gini (0.404 → 0.390), the urban–rural internet gap (99.0% vs 90.7%, gap 8.3 pp), electricity access (99.9%).
-- **State Explorer** — all sixteen states and federal territories on four indicators (population 2025, poverty 2024, median income 2024, household internet 2025), with a tile cartogram, ranking, two-state comparison against the national benchmark, search / filter / sort, and CSV export that follows the active filter and sort.
+- **Overview** — 6 KPIs with deltas and sparklines, real GDP growth 2016–2025 (10 bars, labelled benchmark), a 16-state mini-atlas, and the record trade strip (RM3.1T total, RM156.8B surplus).
+- **Economy & Trade** — growth by sector, GDP levels and GNI per capita, the 11-year CPI series 2015–2025, the 9-country ASEAN inflation comparison, and the 2025 trade record with top partners.
+- **State Explorer** — all 16 states on 6 indicators (population, poverty, income, internet, ageing 65+, Gini): schematic cartogram with correct geography, ranked bars with the national benchmark, a two-state comparison, a full table, and CSV/JSON download that follows the active filter.
+- **Demography & Living** — age structure, life expectancy (75.3 years), fertility (TFR 1.5), births and deaths, internet access and use, electricity, and density.
+- **Data & Sources** — the full catalogue: publisher, publication, release date, observation year, definition and URL for every figure, plus method notes (including the one genuine conflict: the OpenDOSM poverty CSV vs the DOSM publication for Kedah and Terengganu).
 
-## Data
+## Data — verified, not estimated
 
-All figures are labelled with observation year and publication. National figures come from the Department of Statistics Malaysia (DOSM): Current Population Estimates 2025 (31 Jul 2025), Gross Domestic Product 2025 (15 May 2026), Analysis of Annual CPI 2025 (29 Apr 2026), Labour Force Survey 2025 (26 Jun 2026), Poverty in Malaysia 2024 (8 Oct 2025), Household Income Survey Report 2024 (8 Oct 2025), Income Inequality 2024 (8 Oct 2025), ICT Survey Report 2025 (23 Apr 2026), Basic Amenities Survey Report 2024 (24 Dec 2025).
+96 regional cells verified against OpenDOSM CSVs (population, poverty, income,
+internet, 65+ share, Gini) — **96/96 pass** (`datagate/verify-96-ns-v4.py`).
+National figures verified against primary DOSM releases: GDP 2025 (15 May 2026),
+Annual CPI 2025 (29 Apr 2026), Labour Force Survey 2025, External Trade 2025,
+Abridged Life Tables 2025, Vital Statistics 2026, Poverty in Malaysia 2024
+(Jadual 5), ICT Survey Report 2025, Basic Amenities Survey 2024; World Bank MPO
+for the USD reference figures only. Full evidence (downloaded primary PDFs and
+the verification script) is kept beside the build directory in `ns-v4-datagate/`
+and is NOT part of the submitted repository.
 
-Regional data (64 cells: 4 indicators × 16 states) comes from the OpenDOSM data catalogues, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): `population_state`, `hh_poverty_state`, `hies_state`, `hh_access_internet`. The full citation list, dataset filters and methodology are on the State Explorer page (`states.html#sources`).
+Poverty follows the DOSM publication column (Kedah 8.5%, Terengganu 4.8%),
+not the OpenDOSM CSV (8.4% / 5.8%); the conflict is recorded on the sources page.
 
-Methodology notes: 2024 figures stay labelled 2024; national benchmarks are not averages of the sixteen regions; household and individual internet use are different measures and are never merged; Kuala Lumpur and Putrajaya are fully urban, so missing rural data is never shown as 0%; the “Malaysia” row in the internet file is a national benchmark, not a seventeenth state.
-
-## Run locally
+## Run it
 
 ```sh
-python3 -m http.server 8000 --directory app
-# open http://localhost:8000/
+# serve app/ (any static server; app/ is the root)
+node serve.ts            # if present, or:
+python3 -m http.server 8123 --directory app
+# open http://localhost:8123/index.html
 ```
 
-Or open `app/index.html` directly — the site works from `file://` too.
+## Hand in
 
-## Structure
-
-```
-app/
-  index.html  economy.html  people.html  states.html
-  style.css
-  data-national.js  data-states.js  sources.js
-  core.js  charts.js  state-explorer.js
-  logo.svg
-screenshots/   main.ts   vendor/makefun-frontend.ts
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-## License
+`main.ts` copies `app/` and `screenshots/` to the output directory and writes
+`dossier.json` with `buildDossier` from the kit's `vendor/makefun-frontend.ts`
+(unchanged). Screenshots are real headless-Chrome renders of this site's own code.
 
-MIT — see `LICENSE`.
+## Layout
+
+```
+app/                  the site (5 pages, CSS, data, charts, explorer, logo)
+  index.html          Overview
+  economy.html        Economy & Trade
+  states.html         State Explorer
+  people.html         Demography & Living
+  sources.html        Data & Sources
+  style.css           design system (paper archive canvas, navy masthead)
+  data-national.js    national observations N01–N14
+  data-states.js      96 regional cells + metadata
+  sources.js          source catalogue + method notes
+  charts.js           inline-SVG chart renderers
+  core.js             theme, nav, formatting, downloads
+  state-explorer.js   cartogram, ranked bars, comparison, table
+  logo.svg            original mark
+screenshots/          4 real renders (1280×800 ×3, 390×844 ×1)
+vendor/               makefun-frontend.ts (kit copy, unchanged)
+main.ts               hand-in program (Node 22, standard library only)
+datagate/             verification script + downloaded primary PDFs
+datagate-report-v4.md Jam-1 Data Gate evidence
+LICENSE               MIT
+```
+
+## Licence
+
+MIT — see `LICENSE`. Data: DOSM & OpenDOSM (CC BY 4.0), World Bank. This site is
+an independent, original work, not affiliated with the Department of Statistics
+Malaysia.
