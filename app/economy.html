@@ -3,90 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Economy — SELAT ATLAS</title>
-<meta name="description" content="Malaysia's economy in 2025: GDP, inflation, unemployment and sector growth. SELAT ATLAS, data from DOSM.">
+<title>Economy &amp; Trade — 2025 · Malaysia Statbook</title>
+<meta name="description" content="Malaysia's economy in 2025: GDP growth by sector, the 11-year inflation series, the ASEAN comparison and record external trade.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="economy">
-<a class="skip" href="#main">Skip to content</a>
+<body>
 <header class="masthead">
-  <div class="wrap masthead-in">
-    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30"><span>SELAT ATLAS<small>MALAYSIA NATIONAL STATISTICS ATLAS</small></span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
-    <nav class="mainnav" id="mainnav" aria-label="Main navigation">
-      <a href="index.html">Overview</a>
-      <a href="economy.html" aria-current="page">Economy</a>
-      <a href="people.html">People &amp; Living</a>
-      <a href="states.html">State Explorer</a>
-    </nav>
+  <div class="masthead-inner">
+    <span class="brand-mark"><img src="logo.svg" alt="" width="32" height="32"></span>
+    <span class="brand-name">MALAYSIA <span class="stat">STATBOOK</span></span>
+    <span class="brand-sub">National Statistics Portal · 2025 Annual Edition</span>
+    <span class="masthead-spacer"></span>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">☰</button>
   </div>
 </header>
-<main id="main">
-  <div class="wrap">
-    <div class="page-head">
-      <span class="edition">2025 Annual Edition</span>
-      <h1>Economy</h1>
-      <p class="lede">Real GDP grew 5.2% in 2025 — the same as 2024 — with nominal GDP at RM2.03 trillion; inflation cooled to 1.4% and unemployment to 3.0%.</p>
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <div class="mainnav-inner">
+    <a href="index.html">Overview</a>
+    <a href="economy.html">Economy &amp; Trade</a>
+    <a href="states.html">State Explorer</a>
+    <a href="people.html">Demography &amp; Living</a>
+    <a href="sources.html">Data &amp; Sources</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="page-head">
+    <p class="eyebrow">Chapter 2 · Economy &amp; Trade</p>
+    <h1>Economy &amp; Trade — 2025</h1>
+    <p class="lede">Real GDP grew 5.2% in 2025 — the second straight year at that pace — while total trade crossed RM3 trillion for the first time and inflation eased to 1.4%.</p>
+    <p class="meta-line">Sources: DOSM Gross Domestic Product 2025 (15 May 2026) · DOSM Analysis of Annual CPI 2025 (29 Apr 2026) · DOSM External Trade Statistics Malaysia 2025</p>
+  </div>
+
+  <section class="kpi-grid four" aria-label="Economy key indicators">
+    <div class="kpi">
+      <div class="kpi-label">Nominal GDP 2025</div>
+      <div class="kpi-value num">RM2.03<small>T</small></div>
+      <div class="kpi-delta">Real GDP (2015 prices) RM1.74T</div>
+      <div class="kpi-note">Vintage 15 May 2026; 2024 revised 5.1% → 5.2%</div>
     </div>
-    <section class="kpis" aria-label="Key economic indicators">
-      <div class="kpi accent"><div class="k-label">Nominal GDP</div><div class="k-value num">RM2.03T</div><div class="k-detail">2025 · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Real GDP</div><div class="k-value num">RM1.74T</div><div class="k-detail">2025, 2015 prices · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Real GDP growth</div><div class="k-value num">+5.2%</div><div class="k-detail">2025, YoY · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Inflation (CPI)</div><div class="k-value num">1.4%</div><div class="k-detail">2025 · was 1.8% in 2024</div></div>
-      <div class="kpi"><div class="k-label">Unemployment</div><div class="k-value num">3.0%</div><div class="k-detail">2025 · was 3.2% in 2024</div></div>
-      <div class="kpi"><div class="k-label">Services + manufacturing</div><div class="k-value num">82.5%</div><div class="k-detail">of GDP, 2025 · DOSM</div></div>
-    </section>
-    <section class="card" aria-labelledby="sectors-title">
-      <h2 class="chart-title" id="sectors-title">Sector growth, 2025</h2>
-      <p class="chart-sub">Real growth by sector, % year on year. The dashed line is national GDP growth (5.2%). Source: DOSM, Gross Domestic Product 2025 (15 May 2026).</p>
-      <div id="chart-sectors"></div>
-      <p class="footnote">Only Construction (12.2%) and Services (5.4%) grew faster than GDP itself. Sector growth is not sector share of GDP.</p>
-    </section>
-    <div class="two-col">
-      <section class="card" aria-labelledby="inflation-title">
-        <h2 class="chart-title" id="inflation-title">Inflation cooled</h2>
-        <p class="chart-sub">Annual average CPI, %. Source: DOSM, Analysis of Annual CPI 2025 (29 Apr 2026).</p>
-        <div id="chart-inflation"></div>
-        <p class="footnote">Inflation fell 0.4 percentage points, from 1.8% in 2024 to 1.4% in 2025.</p>
-      </section>
-      <section class="card" aria-labelledby="unemp-title">
-        <h2 class="chart-title" id="unemp-title">Unemployment edged down</h2>
-        <p class="chart-sub">Annual average unemployment rate, %. Source: DOSM, Labour Force Survey 2025 (26 Jun 2026).</p>
-        <div id="chart-unemployment"></div>
-        <p class="footnote">Unemployment fell 0.2 percentage points, from 3.2% in 2024 to 3.0% in 2025.</p>
-      </section>
+    <div class="kpi">
+      <div class="kpi-label">Real GDP growth</div>
+      <div class="kpi-value num">+5.2<small>%</small></div>
+      <div class="kpi-delta">2024: +5.2% · 2023: +3.6% · 2022: +9.0%</div>
+      <div class="kpi-note">Construction led all sectors at +12.2%</div>
     </div>
-    <section class="card" aria-labelledby="mix-title">
-      <h2 class="chart-title" id="mix-title">What the economy is made of</h2>
-      <p class="chart-sub">Share of nominal GDP, 2025. Source: DOSM, Gross Domestic Product 2025 (15 May 2026).</p>
-      <div id="chart-mix"></div>
-      <p class="footnote">Services and manufacturing account for 82.5% of GDP; all other sectors make up the remaining 17.5%.</p>
+    <div class="kpi">
+      <div class="kpi-label">GNI per capita</div>
+      <div class="kpi-value num">RM57,200</div>
+      <div class="kpi-delta"><span class="up">▲ +4.2%</span> from RM54,870 in 2024</div>
+      <div class="kpi-note">≈ USD 13,125 (World Bank MPO, Aug 2026)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Trade surplus</div>
+      <div class="kpi-value num">RM156.8<small>B</small></div>
+      <div class="kpi-delta">28th straight surplus year, since 1998</div>
+      <div class="kpi-note">Total trade RM3.1T · exports RM1.6T</div>
+    </div>
+  </section>
+
+  <div class="row two-col">
+    <section class="card" aria-labelledby="e1-title">
+      <h2 id="e1-title">Growth by sector, 2025</h2>
+      <p class="sub">Real growth by sector, %. Construction (+12.2%) grew more than twice as fast as the economy as a whole.</p>
+      <div id="chart-e1" class="chart-wrap"></div>
+      <p class="footnote">Source: DOSM, Gross Domestic Product 2025. Dashed line: overall real GDP growth of +5.2%. Mining &amp; quarrying (+0.6%) is the only sector below 2%.</p>
     </section>
-    <section class="card" aria-labelledby="gdp-table-title">
-      <h2 id="gdp-table-title">GDP at a glance</h2>
+    <section class="card" aria-labelledby="e2-title">
+      <h2 id="e2-title">The size of the economy</h2>
+      <p class="sub">Levels for 2025, current and constant prices.</p>
       <table class="data">
-        <thead><tr><th>Measure</th><th class="num">2025</th><th>Publication</th></tr></thead>
         <tbody>
-          <tr><td>Real GDP growth</td><td class="num">5.2%</td><td>Gross Domestic Product 2025 — 15 May 2026</td></tr>
-          <tr><td>Nominal GDP</td><td class="num">RM2.03 trillion</td><td>Gross Domestic Product 2025 — 15 May 2026</td></tr>
-          <tr><td>Real GDP (2015 prices)</td><td class="num">RM1.74 trillion</td><td>Gross Domestic Product 2025 — 15 May 2026</td></tr>
-          <tr><td>Services + manufacturing share</td><td class="num">82.5%</td><td>Gross Domestic Product 2025 — 15 May 2026</td></tr>
+          <tr><td>GDP, nominal (current prices)</td><td class="num"><strong>RM2.03T</strong></td></tr>
+          <tr><td>GDP, real (constant 2015 prices)</td><td class="num"><strong>RM1,737.0B</strong></td></tr>
+          <tr><td>GNI per capita</td><td class="num"><strong>RM57,200</strong></td></tr>
+          <tr><td>GNI per capita, 2024</td><td class="num">RM54,870</td></tr>
+          <tr><td>Services + manufacturing share of GDP</td><td class="num">82.5%</td></tr>
+          <tr><td>GDP, nominal (World Bank, USD)</td><td class="num">≈ USD 472.2B</td></tr>
         </tbody>
       </table>
-      <p class="src">Release page: <a href="https://www.dosm.gov.my/portal-main/release-content/gross-domestic-product-2025">dosm.gov.my — Gross Domestic Product 2025</a>. Uses the 15 May 2026 vintage; the older RM2.02 trillion release is not used.</p>
+      <p class="footnote">Nominal GDP in USD is a World Bank reference figure, not a DOSM release. Real GDP growth 2016–2025 is charted on the <a href="index.html">Overview</a> page.</p>
     </section>
   </div>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <p>SELAT ATLAS — Malaysia National Statistics Atlas, 2025 Annual Edition. Data: DOSM and OpenDOSM (CC BY 4.0). Static site; no external requests, no tracking.</p>
+
+  <div class="row two-col">
+    <section class="card" aria-labelledby="e3-title">
+      <h2 id="e3-title">Consumer prices, 2015–2025</h2>
+      <p class="sub">Annual CPI inflation, %. After the 2022 peak of 3.3%, inflation fell for three straight years to 1.4%.</p>
+      <div id="chart-e3" class="chart-wrap"></div>
+      <p class="footnote">Source: DOSM, Analysis of Annual CPI 2025, Table 8.2 (Total row) and Table 9.2 (Malaysia row). Urban CPI rose 1.5% in 2025.</p>
+    </section>
+    <section class="card" aria-labelledby="e4-title">
+      <h2 id="e4-title">Regional Inflation Comparison, 2025 (9 ASEAN Countries)</h2>
+      <p class="sub">Annual CPI inflation, %. Malaysia (1.4%) sits in the middle of the region — below Viet Nam (3.3%) and above Singapore (0.9%).</p>
+      <div id="chart-e4" class="chart-wrap"></div>
+      <p class="footnote">Source: DOSM, Analysis of Annual CPI 2025. Lao PDR &amp; Myanmar excluded — their 2025 annual rates are not published in the DOSM release.</p>
+    </section>
   </div>
+
+  <section class="card" aria-labelledby="trade-title">
+    <h2 id="trade-title">External trade — a record year</h2>
+    <p class="sub">Total trade RM3.1 trillion (+6.3%), the first year above RM3 trillion. Exports RM1.6 trillion (+6.6%): domestic exports RM1.2 trillion (77.2%) and re-exports RM366.8 billion (22.8%, +25.1%). Imports rose 6.0%.</p>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Trading partner</th><th class="num">Trade value</th><th class="num">Change on 2024</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><strong>China</strong></td><td class="num">RM542.2B</td><td class="num">+12.0%</td><td>Largest partner</td></tr>
+          <tr><td><strong>Singapore</strong></td><td class="num">RM402.8B</td><td class="num">+1.6%</td><td>Second largest</td></tr>
+          <tr><td><strong>United States</strong></td><td class="num">RM365.8B</td><td class="num">+12.5%</td><td>Third largest</td></tr>
+          <tr><td><strong>Top 3 combined</strong></td><td class="num">RM1.31T</td><td class="num">—</td><td>42.8% of total trade</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Source: DOSM, External Trade Statistics Malaysia 2025. The RM156.8 billion surplus extends Malaysia's unbroken surplus streak to 28 consecutive years since 1998.</p>
+  </section>
+</main>
+
+<footer class="page-foot">
+  Malaysia Statbook — an independent, original work. Not affiliated with the Department of Statistics Malaysia. Data: DOSM &amp; OpenDOSM (CC BY 4.0), World Bank. <a href="sources.html">Full source catalogue</a>.
 </footer>
+
 <script src="data-national.js"></script>
 <script src="data-states.js"></script>
 <script src="sources.js"></script>
 <script src="charts.js"></script>
-<script src="state-explorer.js"></script>
 <script src="core.js"></script>
+<script>
+function initEconomy() {
+  var e1 = document.getElementById("chart-e1");
+  if (e1) {
+    var sectors = NATIONAL.sectors.slice().sort(function (a, b) { return b.growth - a.growth; });
+    renderHBarChart(e1, sectors.map(function (s) { return { label: s.name, value: s.growth }; }), {
+      width: 560, barH: 30, gap: 14, labelW: 150, valueDecimals: 1,
+      benchmark: 5.2, benchmarkLabel: "Real GDP +5.2%",
+      ariaLabel: "GDP growth by sector 2025, percent"
+    });
+  }
+  var e3 = document.getElementById("chart-e3");
+  if (e3) {
+    renderLineChart(e3, NATIONAL.cpi.series2015_2025.map(function (d) {
+      return { label: String(d.year).slice(2), value: d.v };
+    }), {
+      width: 560, height: 260, ymin: -2, ymax: 4, valueDecimals: 1,
+      ariaLabel: "Annual CPI inflation 2015 to 2025, percent"
+    });
+  }
+  var e4 = document.getElementById("chart-e4");
+  if (e4) {
+    renderHBarChart(e4, NATIONAL.aseanInflation.slice().sort(function (a, b) { return b.v - a.v; }).map(function (d) {
+      return { label: d.name, value: d.v };
+    }), {
+      width: 560, barH: 22, gap: 9, labelW: 110, valueDecimals: 1,
+      highlight: "Malaysia",
+      ariaLabel: "Annual CPI inflation 2025, nine ASEAN countries, percent"
+    });
+  }
+}
+document.addEventListener("DOMContentLoaded", initEconomy);
+</script>
 </body>
 </html>

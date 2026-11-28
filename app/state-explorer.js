@@ -1,256 +1,293 @@
-/* SELAT ATLAS — State Explorer: tile cartogram, ranking, comparison.
-   All four explorer components stay in sync when the indicator changes.
-   No data is guessed: only the 64 verified cells in data-states.js. */
-let explorerState = {
-  indicator: "population",
-  search: "",
-  group: "all",
+/* MALAYSIA STATBOOK — State Explorer (state-explorer.js)
+   S1 cartogram tiles + S2 ranked bars + S3 two-state comparison + data table.
+   All controls work on local data only. A click on a tile hidden by the
+   region filter switches the filter automatically (never a dead click). */
+"use strict";
+
+var EXPLORER = {
+  indicator: "poverty",
   sort: "desc",
-  selected: null,
-  compareA: "SGR",
-  compareB: "SBH"
+  region: "all",
+  search: "",
+  compareA: "SBH",
+  compareB: "SGR",
+  selected: "SBH"
 };
 
-function explorerFiltered() {
-  const q = explorerState.search.trim().toLowerCase();
-  return STATES.filter(function (s) {
-    if (explorerState.group !== "all" && s.group !== explorerState.group) return false;
-    if (q && s.name.toLowerCase().indexOf(q) === -1 && s.code.toLowerCase().indexOf(q) === -1) return false;
+function explorerIndicator() {
+  var list = REGIONAL_META.indicators;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].key === EXPLORER.indicator) { return list[i]; }
+  }
+  return list[0];
+}
+
+function explorerFilteredRows() {
+  var q = EXPLORER.search.trim().toLowerCase();
+  var rows = STATES.filter(function (s) {
+    if (EXPLORER.region !== "all" && s.group !== EXPLORER.region) { return false; }
+    if (q && s.name.toLowerCase().indexOf(q) === -1 && s.code.toLowerCase().indexOf(q) === -1) { return false; }
     return true;
   });
-}
-
-function explorerSorted(list) {
-  const key = explorerState.indicator;
-  const copy = list.slice();
-  if (explorerState.sort === "asc") copy.sort(function (a, b) { return a[key] - b[key]; });
-  else if (explorerState.sort === "alpha") copy.sort(function (a, b) { return a.name.localeCompare(b.name); });
-  else copy.sort(function (a, b) { return b[key] - a[key]; });
-  return copy;
-}
-
-function renderExplorerCartogram() {
-  const el = document.getElementById("cartogram");
-  if (!el) return;
-  const ind = INDICATORS[explorerState.indicator];
-  const vals = indicatorValues(explorerState.indicator);
-  const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-  const visible = explorerFiltered();
-  const visibleCodes = {};
-  visible.forEach(function (s) { visibleCodes[s.code] = true; });
-  let html = "";
-  STATES.forEach(function (st) {
-    const t = max === min ? 0.5 : (st[indicatorKey()] - min) / (max - min);
-    const bg = rampColor(ind.ramp, t);
-    const fg = tileTextColor(t);
-    const dim = visibleCodes[st.code] ? "" : " dim";
-    const pressed = explorerState.selected === st.code ? "true" : "false";
-    html += '<button type="button" class="tile' + dim + '" style="grid-column:' + st.gx + ';grid-row:' + st.gy + ';background:' + bg + ';color:' + fg + '" data-code="' + st.code + '" aria-pressed="' + pressed + '" aria-label="' + st.name + ': ' + formatFullValue(explorerState.indicator, st[explorerState.indicator]) + '"><span class="t-code">' + st.code + '</span><span class="t-val">' + formatValue(explorerState.indicator, st[explorerState.indicator]) + '</span><span class="t-name">' + st.name + '</span></button>';
+  var key = EXPLORER.indicator;
+  rows = rows.slice().sort(function (a, b) {
+    return EXPLORER.sort === "desc" ? b[key] - a[key] : a[key] - b[key];
   });
-  el.innerHTML = html;
-  const legend = document.getElementById("cartogram-legend");
-  if (legend) {
-    const grad = ind.ramp === "brick"
-      ? "linear-gradient(90deg,#fbe9d3,#b94b45)"
-      : "linear-gradient(90deg,#dbe7f8,#244a92)";
-    legend.innerHTML = '<span>' + ind.label + ' ' + ind.year + ' — low</span><span class="swatch" style="background:' + grad + '"></span><span>high</span><span class="muted">· ' + ind.unit + '</span>';
+  return rows;
+}
+
+function explorerColorScale(rows, key) {
+  var vals = rows.map(function (r) { return r[key]; });
+  var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  return { min: min, max: max };
+}
+
+function explorerTileColor(value, min, max) {
+  var t = (max === min) ? 0.5 : (value - min) / (max - min);
+  var stops = [[220, 232, 245], [127, 168, 217], [47, 93, 168], [36, 74, 146]];
+  var seg = t * (stops.length - 1);
+  var i = Math.min(stops.length - 2, Math.floor(seg));
+  var f = seg - i;
+  var c = [];
+  for (var k = 0; k < 3; k++) {
+    c.push(Math.round(stops[i][k] + (stops[i + 1][k] - stops[i][k]) * f));
   }
-  el.querySelectorAll(".tile").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const code = btn.getAttribute("data-code");
-      const st = stateByCode(code);
-      if (!st) return;
-      if (explorerState.group !== "all" && st.group !== explorerState.group) {
-        explorerState.group = "all";
-        const gf = document.getElementById("group-filter");
-        if (gf) gf.value = "all";
+  return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
+}
+
+function renderCartogram() {
+  var host = document.getElementById("cartogram");
+  if (!host) { return; }
+  var ind = explorerIndicator();
+  var scale = explorerColorScale(STATES, ind.key);
+  var grid = document.createElement("div");
+  grid.className = "tile-grid";
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "Cartogram of 16 states and territories");
+  var placed = {};
+  STATES.forEach(function (s) { placed[s.gy * 6 + s.gx] = s; });
+  for (var row = 0; row < 5; row++) {
+    for (var col = 0; col < 6; col++) {
+      var s = placed[row * 6 + col];
+      if (!s) {
+        var blank = document.createElement("span");
+        blank.setAttribute("aria-hidden", "true");
+        grid.appendChild(blank);
+        continue;
       }
-      explorerState.selected = code;
-      renderExplorerAll();
-    });
-  });
-}
-
-function indicatorKey() {
-  return explorerState.indicator;
-}
-
-function renderExplorerRanking() {
-  const el = document.getElementById("ranking");
-  if (!el) return;
-  const ind = INDICATORS[explorerState.indicator];
-  const list = explorerSorted(explorerFiltered());
-  if (list.length === 0) {
-    el.innerHTML = '<div class="empty">No states match your search or filter. <button type="button" class="btn ghost" id="empty-reset">Clear search &amp; filters</button></div>';
-    const b = document.getElementById("empty-reset");
-    if (b) b.addEventListener("click", resetExplorer);
-    return;
-  }
-  const max = Math.max.apply(null, list.map(function (s) { return s[ind.key]; }));
-  let html = '<table class="data"><thead><tr><th>#</th><th>State</th><th>Group</th><th class="num">' + ind.label + ' (' + ind.year + ')</th><th class="num">vs national</th></tr></thead><tbody>';
-  list.forEach(function (s, i) {
-    const diff = ind.key === "income"
-      ? (s[ind.key] >= ind.benchmark ? "+" : "") + "RM" + formatInt(s[ind.key] - ind.benchmark)
-      : (s[ind.key] >= ind.benchmark ? "+" : "") + (s[ind.key] - ind.benchmark).toFixed(1) + (ind.format === "percent1" ? " pp" : "");
-    html += '<tr><td>' + (i + 1) + '</td><td><strong>' + s.name + '</strong> <span class="muted">' + s.code + '</span></td><td>' + s.group + '</td><td class="num"><strong>' + formatFullValue(ind.key, s[ind.key]) + '</strong></td><td class="num">' + diff + '</td></tr>';
-  });
-  html += '</tbody></table>';
-  html += '<div style="margin-top:10px"><div id="ranking-bars"></div></div>';
-  el.innerHTML = html;
-  const barsEl = document.getElementById("ranking-bars");
-  if (barsEl) {
-    renderHorizontalBars(barsEl, list.map(function (s) {
-      return { label: s.name, value: s[ind.key] };
-    }), { unit: ind.format === "percent1" ? "%" : (ind.format === "rm" ? "" : "") });
-  }
-  void max;
-}
-
-function renderExplorerDetail() {
-  const el = document.getElementById("state-detail");
-  if (!el) return;
-  const st = explorerState.selected ? stateByCode(explorerState.selected) : null;
-  if (!st) {
-    el.innerHTML = "<p class=\"muted\">Select a state on the cartogram or in the ranking to see all four indicators for it. Default comparison below is Selangor vs Sabah on poverty.</p>";
-    return;
-  }
-  let html = "<h3>" + st.name + " <span class=\"muted\">" + st.code + " · " + st.group + "</span></h3><table class=\"data\"><tbody>";
-  INDICATOR_ORDER.forEach(function (key) {
-    const ind = INDICATORS[key];
-    html += "<tr><td>" + ind.label + " (" + ind.year + ")</td><td class=\"num\"><strong>" + formatFullValue(key, st[key]) + "</strong></td><td class=\"num muted\">National: " + ind.benchmarkLabel.replace(/^Malaysia: /, "") + "</td></tr>";
-  });
-  html += "</tbody></table>";
-  el.innerHTML = html;
-}
-
-function renderExplorerComparison() {
-  const aSel = document.getElementById("compare-a");
-  const bSel = document.getElementById("compare-b");
-  if (!aSel || !bSel) return;
-  [aSel, bSel].forEach(function (sel) {
-    if (sel.options.length === 0) {
-      STATES.forEach(function (s) {
-        const o = document.createElement("option");
-        o.value = s.code;
-        o.textContent = s.name + " (" + s.code + ")";
-        sel.appendChild(o);
-      });
+      var tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "tile";
+      tile.style.background = explorerTileColor(s[ind.key], scale.min, scale.max);
+      var dark = (s[ind.key] - scale.min) / ((scale.max - scale.min) || 1) > 0.55;
+      tile.style.color = dark ? "#ffffff" : "#16233a";
+      if (EXPLORER.selected === s.code) { tile.setAttribute("aria-pressed", "true"); }
+      if (EXPLORER.region !== "all" && s.group !== EXPLORER.region) { tile.classList.add("dim"); }
+      tile.innerHTML =
+        '<span class="t-code">' + s.code + '</span><br>' +
+        '<span class="t-name">' + s.name + '</span><br>' +
+        '<span class="t-val">' + formatStateValue(ind.key, s[ind.key]) + '</span>';
+      tile.title = s.name + " — " + ind.label + ": " + formatStateValue(ind.key, s[ind.key]);
+      tile.addEventListener("click", (function (st) {
+        return function () {
+          if (EXPLORER.region !== "all" && st.group !== EXPLORER.region) {
+            EXPLORER.region = "all";
+            var seg = document.getElementById("region-filter");
+            if (seg) { syncRegionSeg(seg); }
+          }
+          EXPLORER.selected = st.code;
+          EXPLORER.compareA = st.code;
+          var selA = document.getElementById("compare-a");
+          if (selA) { selA.value = st.code; }
+          renderExplorer();
+        };
+      })(s));
+      grid.appendChild(tile);
     }
-  });
-  aSel.value = explorerState.compareA;
-  bSel.value = explorerState.compareB;
-  const ind = INDICATORS[explorerState.indicator];
-  const a = stateByCode(explorerState.compareA);
-  const b = stateByCode(explorerState.compareB);
-  const out = document.getElementById("comparison-out");
-  if (!out || !a || !b) return;
-  const max = Math.max(a[ind.key], b[ind.key], ind.benchmark) * 1.05;
-  function barRow(st, color) {
-    const w = (st[ind.key] / max * 100).toFixed(1);
-    return '<div class="cmp-row"><div class="cmp-label">' + st.name + '</div><div class="cmp-bar" style="width:' + w + '%;background:' + color + '"></div><div class="cmp-val">' + formatFullValue(ind.key, st[ind.key]) + '</div></div>';
   }
-  const benchW = (ind.benchmark / max * 100).toFixed(1);
-  const diff = (a[ind.key] - b[ind.key]);
-  const diffTxt = ind.key === "income"
-    ? "RM" + formatInt(Math.abs(diff))
-    : Math.abs(diff).toFixed(1) + (ind.format === "percent1" ? " pp" : (ind.format === "thousands" ? "k people" : ""));
-  const leader = diff >= 0 ? a : b;
-  out.innerHTML = barRow(a, "#3567c0") + barRow(b, "#f3bc65") +
-    '<div class="bench"><strong>National benchmark:</strong> ' + ind.benchmarkLabel +
-    ' <span class="cmp-bar" style="display:block;width:' + benchW + '%;background:#087f72"></span>' +
-    '<p style="margin-top:8px">' + leader.name + ' is higher by ' + diffTxt + ' on ' + ind.label.toLowerCase() + ' (' + ind.year + ').</p></div>';
+  host.innerHTML = "";
+  host.appendChild(grid);
+  var legend = document.getElementById("cartogram-legend");
+  if (legend) {
+    legend.textContent = "Low " + formatStateValue(ind.key, scale.min) + " — High " + formatStateValue(ind.key, scale.max) +
+      " · National benchmark " + formatStateValue(ind.key, REGIONAL_META.national[ind.key]) +
+      " · Tile colour = " + ind.label.toLowerCase();
+  }
 }
 
-function renderExplorerAll() {
-  renderExplorerCartogram();
-  renderExplorerRanking();
-  renderExplorerDetail();
-  renderExplorerComparison();
-  const ind = INDICATORS[explorerState.indicator];
-  const title = document.getElementById("explorer-title");
-  if (title) title.textContent = "State Explorer — " + ind.label + " " + ind.year;
-  document.querySelectorAll("[data-indicator-btn]").forEach(function (btn) {
-    btn.setAttribute("aria-pressed", btn.getAttribute("data-indicator-btn") === explorerState.indicator ? "true" : "false");
+function renderRankedBars() {
+  var host = document.getElementById("ranked-bars");
+  if (!host) { return; }
+  var rows = explorerFilteredRows();
+  var ind = explorerIndicator();
+  if (rows.length === 0) {
+    host.innerHTML = '<div class="empty-state">No state matches “' + chartEscape(EXPLORER.search) + '”. Clear the search to see all 16 regions.</div>';
+    return;
+  }
+  var data = rows.map(function (r) {
+    return { label: r.code, value: r[ind.key] };
+  });
+  renderHBarChart(host, data, {
+    width: 360, barH: 15, gap: 5, labelW: 44,
+    valueDecimals: ind.decimals,
+    benchmark: REGIONAL_META.national[ind.key],
+    benchmarkLabel: "National " + formatStateValue(ind.key, REGIONAL_META.national[ind.key]),
+    ariaLabel: "Ranked bars, " + ind.label
   });
 }
 
-function resetExplorer() {
-  explorerState.search = "";
-  explorerState.group = "all";
-  explorerState.sort = "desc";
-  explorerState.selected = null;
-  explorerState.compareA = "SGR";
-  explorerState.compareB = "SBH";
-  const s = document.getElementById("state-search");
-  if (s) s.value = "";
-  const g = document.getElementById("group-filter");
-  if (g) g.value = "all";
-  const so = document.getElementById("sort-select");
-  if (so) so.value = "desc";
-  renderExplorerAll();
+function stateByCode(code) {
+  for (var i = 0; i < STATES.length; i++) {
+    if (STATES[i].code === code) { return STATES[i]; }
+  }
+  return STATES[0];
 }
 
-function renderSources() {
-  const list = document.getElementById("sources-list");
-  if (list) {
-    list.innerHTML = SOURCES.map(function (s) {
-      return '<li><span class="s-title">' + s.id + ' — ' + s.title + '</span><br><span class="s-meta">' + s.publisher + ' · released ' + s.released + ' · observed ' + s.observed + ' · ' + s.definition + '</span><br><a href="' + s.url + '">' + s.url + '</a></li>';
-    }).join("");
-  }
-  const dlist = document.getElementById("datasets-list");
-  if (dlist) {
-    dlist.innerHTML = DATASETS.map(function (d) {
-      return '<li><span class="s-title">' + d.id + ' — ' + d.indicator + ' (' + d.field + ')</span><br><span class="s-meta">File ' + d.file + ' · filter ' + d.filter + ' · ' + d.unit + ' · catalogue updated ' + d.updated + '</span><br><a href="' + d.csv + '">CSV</a> · <a href="' + d.catalogue + '">Data catalogue</a></li>';
-    }).join("");
-  }
-  const lic = document.getElementById("licence-note");
-  if (lic) lic.textContent = LICENCE_NOTE;
+function renderComparison() {
+  var host = document.getElementById("comparison");
+  if (!host) { return; }
+  var a = stateByCode(EXPLORER.compareA), b = stateByCode(EXPLORER.compareB);
+  var shortLabel = { population: "Population", poverty: "Poverty", income: "Median income", internet: "Internet", age65: "Aged 65+", gini: "Gini" };
+  var rows = REGIONAL_META.indicators.map(function (ind) {
+    var av = a[ind.key], bv = b[ind.key];
+    var delta = av - bv;
+    var deltaTxt = (delta > 0 ? "+" : "") + formatDecimal(delta, ind.decimals);
+    if (ind.key === "income") { deltaTxt = (delta > 0 ? "+" : "") + "RM" + formatInt(delta); }
+    return "<tr><td>" + shortLabel[ind.key] + "</td><td class=\"num\">" + formatStateValue(ind.key, av) +
+      "</td><td class=\"num\">" + formatStateValue(ind.key, bv) +
+      "</td><td class=\"num\">" + deltaTxt + "</td></tr>";
+  }).join("");
+  host.innerHTML =
+    '<p class="sub"><span class="vs">' + a.name + " vs " + b.name + "</span> — " + a.group + " vs " + b.group + "</p>" +
+    '<table class="data"><thead><tr><th>Indicator</th><th class="num">' + a.code +
+    '</th><th class="num">' + b.code + '</th><th class="num">Δ</th></tr></thead><tbody>' +
+    rows + "</tbody></table>" +
+    '<p class="footnote">Difference = ' + a.code + " minus " + b.code +
+    ". For poverty and Gini, lower is better; for income, internet, population and 65+ share, the reading depends on the question asked.</p>";
 }
 
-function initStateExplorer() {
-  const params = readParams();
-  if (params.indicator && INDICATORS[params.indicator]) explorerState.indicator = params.indicator;
-  if (params.sort && ["desc", "asc", "alpha"].indexOf(params.sort) !== -1) explorerState.sort = params.sort;
-  if (params.state && stateByCode(params.state)) explorerState.selected = params.state;
-  if (params.compareA && stateByCode(params.compareA)) explorerState.compareA = params.compareA;
-  if (params.compareB && stateByCode(params.compareB)) explorerState.compareB = params.compareB;
-  if (params.group && ["all", "Peninsular", "East Malaysia"].indexOf(params.group) !== -1) explorerState.group = params.group;
+function renderStatesTable() {
+  var host = document.getElementById("states-table");
+  var count = document.getElementById("states-count");
+  if (!host) { return; }
+  var rows = explorerFilteredRows();
+  var ind = explorerIndicator();
+  if (count) {
+    count.textContent = rows.length + " of 16 regions shown · sorted " +
+      (EXPLORER.sort === "desc" ? "highest to lowest" : "lowest to highest") + " by " + ind.label.toLowerCase();
+  }
+  if (rows.length === 0) {
+    host.innerHTML = '<div class="empty-state">No state matches “' + chartEscape(EXPLORER.search) + '”. Clear the search to see all 16 regions.</div>';
+    return;
+  }
+  var maxV = Math.max.apply(null, STATES.map(function (s) { return s[ind.key]; }));
+  var body = rows.map(function (r) {
+    var pct = Math.max(2, (r[ind.key] / maxV) * 100);
+    return "<tr><td><strong>" + r.name + "</strong> (" + r.code + ")</td><td>" + r.group +
+      '</td><td class="num">' + formatDecimal(r.population, 1) + "k</td>" +
+      '<td class="num">' + formatDecimal(r.poverty, 1) + "%</td>" +
+      '<td class="num">RM' + formatInt(r.income) + "</td>" +
+      '<td class="num">' + formatDecimal(r.internet, 1) + "%</td>" +
+      '<td class="num">' + formatDecimal(r.age65, 1) + "%</td>" +
+      '<td class="num">' + formatDecimal(r.gini, 3) + "</td>" +
+      '<td><span class="bar-cell"><span class="bar-track"><span class="bar-fill' +
+      (r.code === EXPLORER.selected ? " hl" : "") + '" style="display:block;width:' + pct.toFixed(0) +
+      '%"></span></span><span class="num">' + formatStateValue(ind.key, r[ind.key]) + "</span></span></td></tr>";
+  }).join("");
+  host.innerHTML =
+    '<div class="table-scroll"><table class="data"><thead><tr><th>State / territory</th><th>Region</th>' +
+    '<th class="num">Population 2025</th><th class="num">Poverty 2024</th><th class="num">Median income 2024</th>' +
+    '<th class="num">Internet 2025</th><th class="num">Aged 65+ 2025</th><th class="num">Gini 2024</th>' +
+    '<th>' + ind.label + "</th></tr></thead><tbody>" + body + "</tbody></table></div>";
+}
 
-  const sortSel = document.getElementById("sort-select");
-  if (sortSel) sortSel.value = explorerState.sort;
-  const groupSel = document.getElementById("group-filter");
-  if (groupSel) groupSel.value = explorerState.group;
+function syncRegionSeg(seg) {
+  var btns = seg.querySelectorAll("button");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-pressed", btns[i].dataset.region === EXPLORER.region ? "true" : "false");
+  }
+}
 
-  document.querySelectorAll("[data-indicator-btn]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      explorerState.indicator = btn.getAttribute("data-indicator-btn");
-      renderExplorerAll();
+function renderExplorer() {
+  renderCartogram();
+  renderRankedBars();
+  renderComparison();
+  renderStatesTable();
+}
+
+function initExplorer() {
+  var sel = document.getElementById("indicator-select");
+  if (sel) {
+    REGIONAL_META.indicators.forEach(function (ind) {
+      var o = document.createElement("option");
+      o.value = ind.key;
+      o.textContent = ind.label + " (" + ind.unit + ")";
+      sel.appendChild(o);
+    });
+    sel.value = EXPLORER.indicator;
+    sel.addEventListener("change", function () {
+      EXPLORER.indicator = sel.value;
+      renderExplorer();
+    });
+  }
+  var search = document.getElementById("state-search");
+  if (search) {
+    search.addEventListener("input", function () {
+      EXPLORER.search = search.value;
+      renderExplorer();
+    });
+  }
+  var sort = document.getElementById("sort-select");
+  if (sort) {
+    sort.addEventListener("change", function () {
+      EXPLORER.sort = sort.value;
+      renderExplorer();
+    });
+  }
+  var seg = document.getElementById("region-filter");
+  if (seg) {
+    var btns = seg.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", (function (b) {
+        return function () {
+          EXPLORER.region = b.dataset.region;
+          syncRegionSeg(seg);
+          renderExplorer();
+        };
+      })(btns[i]));
+    }
+    syncRegionSeg(seg);
+  }
+  var ca = document.getElementById("compare-a"), cb = document.getElementById("compare-b");
+  [ca, cb].forEach(function (s, idx) {
+    if (!s) { return; }
+    STATES.forEach(function (st) {
+      var o = document.createElement("option");
+      o.value = st.code;
+      o.textContent = st.name + " (" + st.code + ")";
+      s.appendChild(o);
+    });
+    s.value = idx === 0 ? EXPLORER.compareA : EXPLORER.compareB;
+    s.addEventListener("change", function () {
+      if (idx === 0) { EXPLORER.compareA = s.value; } else { EXPLORER.compareB = s.value; }
+      renderComparison();
     });
   });
-  const search = document.getElementById("state-search");
-  if (search) search.addEventListener("input", function () {
-    explorerState.search = search.value;
-    renderExplorerAll();
-  });
-  if (groupSel) groupSel.addEventListener("change", function () {
-    explorerState.group = groupSel.value;
-    renderExplorerAll();
-  });
-  if (sortSel) sortSel.addEventListener("change", function () {
-    explorerState.sort = sortSel.value;
-    renderExplorerAll();
-  });
-  const resetBtn = document.getElementById("reset-btn");
-  if (resetBtn) resetBtn.addEventListener("click", resetExplorer);
-  const csvBtn = document.getElementById("csv-btn");
-  if (csvBtn) csvBtn.addEventListener("click", function () {
-    const list = explorerSorted(explorerFiltered());
-    downloadBlob("selat-atlas-" + explorerState.indicator + ".csv", statesToCsv(list, explorerState.indicator));
-  });
-  const aSel = document.getElementById("compare-a");
-  const bSel = document.getElementById("compare-b");
-  if (aSel) aSel.addEventListener("change", function () { explorerState.compareA = aSel.value; renderExplorerComparison(); });
-  if (bSel) bSel.addEventListener("change", function () { explorerState.compareB = bSel.value; renderExplorerComparison(); });
-  renderSources();
-  renderExplorerAll();
+  var csvBtn = document.getElementById("csv-download");
+  if (csvBtn) {
+    csvBtn.addEventListener("click", function () {
+      var rows = explorerFilteredRows();
+      downloadText("malaysia-statbook-" + EXPLORER.indicator + ".csv", statesToCSV(rows, EXPLORER.indicator), "text/csv;charset=utf-8");
+    });
+  }
+  var jsonBtn = document.getElementById("json-download");
+  if (jsonBtn) {
+    jsonBtn.addEventListener("click", function () {
+      var rows = explorerFilteredRows();
+      downloadText("malaysia-statbook-states.json", JSON.stringify(rows, null, 2), "application/json;charset=utf-8");
+    });
+  }
+  renderExplorer();
 }
+
+document.addEventListener("DOMContentLoaded", initExplorer);

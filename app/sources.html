@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data &amp; Sources · Malaysia Statbook</title>
+<meta name="description" content="Every figure in Malaysia Statbook traced to its primary source: publisher, publication, release date, observation year, definition and URL.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <span class="brand-mark"><img src="logo.svg" alt="" width="32" height="32"></span>
+    <span class="brand-name">MALAYSIA <span class="stat">STATBOOK</span></span>
+    <span class="brand-sub">National Statistics Portal · 2025 Annual Edition</span>
+    <span class="masthead-spacer"></span>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">☰</button>
+  </div>
+</header>
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <div class="mainnav-inner">
+    <a href="index.html">Overview</a>
+    <a href="economy.html">Economy &amp; Trade</a>
+    <a href="states.html">State Explorer</a>
+    <a href="people.html">Demography &amp; Living</a>
+    <a href="sources.html">Data &amp; Sources</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="page-head">
+    <p class="eyebrow">Chapter 5 · Data &amp; Sources</p>
+    <h1>Data &amp; Sources</h1>
+    <p class="lede">Every figure in this book traces to one row below: the publisher, the publication, the release date, the observation year, the definition and the exact release URL. Nothing is taken from Wikipedia or from a secondary aggregator.</p>
+    <p class="meta-line"><b>96 regional cells</b> verified against OpenDOSM CSVs · <b>14 national indicators</b> verified against DOSM releases · Data Gate passed 28 November 2026</p>
+    <p style="margin-top:12px">
+      <button class="btn" id="src-csv" type="button">Download source catalogue (CSV)</button>
+      <button class="btn ghost" id="src-json" type="button">Download source catalogue (JSON)</button>
+      <button class="btn ghost" id="states-csv" type="button">Download all 96 regional cells (CSV)</button>
+    </p>
+  </div>
+
+  <section class="card" aria-labelledby="cat-title">
+    <h2 id="cat-title">Source catalogue</h2>
+    <p class="sub">Twelve primary sources cover every figure on this site.</p>
+    <div id="source-catalogue"></div>
+  </section>
+
+  <section class="card" aria-labelledby="method-title">
+    <h2 id="method-title">Method notes — read before quoting</h2>
+    <p class="sub">Six notes on rounding, derivation and one genuine conflict between two official sources.</p>
+    <div id="method-notes"></div>
+  </section>
+
+  <section class="card" aria-labelledby="reuse-title">
+    <h2 id="reuse-title">Reuse &amp; attribution</h2>
+    <p>All OpenDOSM datasets are used under <strong>CC BY 4.0</strong>, with attribution to the Department of Statistics Malaysia. Figures from DOSM publications are cited with their release title and date. This site is an independent, original work: its design, text, charts and code are its own, it is not affiliated with DOSM, and it copies no DOSM portal design, text or image.</p>
+    <p>Figures are labelled with their observation year throughout the site: a 2024 figure is never presented as a 2025 figure. Where a figure is derived (the 65+ share, population density), the method is stated on this page.</p>
+  </section>
+</main>
+
+<footer class="page-foot">
+  Malaysia Statbook — an independent, original work. Not affiliated with the Department of Statistics Malaysia. Data: DOSM &amp; OpenDOSM (CC BY 4.0), World Bank. <a href="sources.html">Full source catalogue</a>.
+</footer>
+
+<script src="data-national.js"></script>
+<script src="data-states.js"></script>
+<script src="sources.js"></script>
+<script src="charts.js"></script>
+<script src="core.js"></script>
+<script>
+function initSources() {
+  var cat = document.getElementById("source-catalogue");
+  if (cat) {
+    var rows = SOURCES.map(function (s) {
+      return "<tr><td>" + s.id + "</td><td>" + s.topic + "</td><td>" + s.publisher +
+        "<br><strong>" + s.title + "</strong><br>Released " + s.released + " · observed " + s.observed +
+        "<br><span style=\"color:var(--muted)\">" + s.definition + "</span></td><td>" + s.covers +
+        '<br><a href="' + s.url + '">' + s.url + "</a></td></tr>";
+    }).join("");
+    cat.innerHTML = '<div class="table-scroll"><table class="data src-table"><thead><tr><th>ID</th><th>Topic</th><th>Publication</th><th>Figures covered</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+  var notes = document.getElementById("method-notes");
+  if (notes) {
+    notes.innerHTML = METHOD_NOTES.map(function (n) {
+      return '<div class="callout"><b>' + n.title + ".</b> " + n.body + "</div>";
+    }).join("");
+  }
+  var csvBtn = document.getElementById("src-csv");
+  if (csvBtn) {
+    csvBtn.addEventListener("click", function () {
+      var head = "id,topic,publisher,title,released,observed,url\n";
+      var body = SOURCES.map(function (s) {
+        return [s.id, s.topic, s.publisher, s.title, s.released, s.observed, s.url].map(function (v) {
+          return '"' + String(v).replace(/"/g, '""') + '"';
+        }).join(",");
+      }).join("\n");
+      downloadText("malaysia-statbook-sources.csv", head + body + "\n", "text/csv;charset=utf-8");
+    });
+  }
+  var jsonBtn = document.getElementById("src-json");
+  if (jsonBtn) {
+    jsonBtn.addEventListener("click", function () {
+      downloadText("malaysia-statbook-sources.json", JSON.stringify({ sources: SOURCES, methodNotes: METHOD_NOTES }, null, 2), "application/json;charset=utf-8");
+    });
+  }
+  var stBtn = document.getElementById("states-csv");
+  if (stBtn) {
+    stBtn.addEventListener("click", function () {
+      var head = "state,code,group,population_2025k,poverty_2024pct,median_income_2024_rm,internet_2025pct,age65_2025pct,gini_2024\n";
+      var body = STATES.map(function (r) {
+        return '"' + r.name + '",' + r.code + ',"' + r.group + '",' + r.population + "," + r.poverty + "," + r.income + "," + r.internet + "," + r.age65 + "," + r.gini;
+      }).join("\n");
+      downloadText("malaysia-statbook-states-96-cells.csv", head + body + "\n", "text/csv;charset=utf-8");
+    });
+  }
+}
+document.addEventListener("DOMContentLoaded", initSources);
+</script>
+</body>
+</html>

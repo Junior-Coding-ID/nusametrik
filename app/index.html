@@ -3,82 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SELAT ATLAS — Malaysia National Statistics Atlas</title>
-<meta name="description" content="SELAT ATLAS: Malaysia's national statistics atlas. Population, economy, living standards and a state explorer for all sixteen states and federal territories. Data: DOSM and OpenDOSM.">
+<title>Malaysia in Numbers — 2025 · Malaysia Statbook</title>
+<meta name="description" content="Malaysia Statbook — National Statistics Portal, 2025 Annual Edition. Population, GDP, prices, trade, demography and all 16 states, from DOSM primary releases.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="overview">
-<a class="skip" href="#main">Skip to content</a>
+<body>
 <header class="masthead">
-  <div class="wrap masthead-in">
-    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30"><span>SELAT ATLAS<small>MALAYSIA NATIONAL STATISTICS ATLAS</small></span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
-    <nav class="mainnav" id="mainnav" aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Overview</a>
-      <a href="economy.html">Economy</a>
-      <a href="people.html">People &amp; Living</a>
-      <a href="states.html">State Explorer</a>
-    </nav>
+  <div class="masthead-inner">
+    <span class="brand-mark"><img src="logo.svg" alt="" width="32" height="32"></span>
+    <span class="brand-name">MALAYSIA <span class="stat">STATBOOK</span></span>
+    <span class="brand-sub">National Statistics Portal · 2025 Annual Edition</span>
+    <span class="masthead-spacer"></span>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">☰</button>
   </div>
 </header>
-<main id="main">
-  <div class="wrap">
-    <div class="page-head">
-      <span class="edition">2025 Annual Edition</span>
-      <h1>A nation in sixteen perspectives.</h1>
-      <p class="lede">Malaysia's national statistics, state by state, from DOSM and OpenDOSM. Every figure is labelled with its observation year and publication.</p>
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <div class="mainnav-inner">
+    <a href="index.html">Overview</a>
+    <a href="economy.html">Economy &amp; Trade</a>
+    <a href="states.html">State Explorer</a>
+    <a href="people.html">Demography &amp; Living</a>
+    <a href="sources.html">Data &amp; Sources</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="page-head">
+    <p class="eyebrow">Malaysia · 2025 Annual Edition</p>
+    <h1>Malaysia in Numbers — 2025</h1>
+    <p class="lede">One book, five chapters: the economy, the prices, the trade, the people and the sixteen states — every figure traced to a DOSM primary release, with its year and definition. No estimates, no placeholders.</p>
+    <p class="meta-line">Sources: Department of Statistics Malaysia (DOSM) · OpenDOSM · World Bank · <b>Updated 28 November 2026</b> · All figures in RM unless stated</p>
+  </div>
+
+  <section class="kpi-grid" aria-label="Key indicators">
+    <div class="kpi">
+      <div class="kpi-label">Population</div>
+      <div class="kpi-value num">34.2<small>M</small></div>
+      <div class="kpi-delta"><span class="up">▲ +0.5%</span> on 2024</div>
+      <div class="kpi-note">90.1% citizens · 9.9% non-citizens</div>
     </div>
-    <section class="kpis" aria-label="Key national indicators">
-      <div class="kpi accent"><div class="k-label">Population</div><div class="k-value num">34.2M</div><div class="k-detail">2025 estimate · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Real GDP growth</div><div class="k-value num">+5.2%</div><div class="k-detail">2025, YoY · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Nominal GDP</div><div class="k-value num">RM2.03T</div><div class="k-detail">2025 · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Inflation (CPI)</div><div class="k-value num">1.4%</div><div class="k-detail">2025 annual · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Unemployment</div><div class="k-value num">3.0%</div><div class="k-detail">2025 annual · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Poverty rate</div><div class="k-value num">5.1%</div><div class="k-detail">2024, households · DOSM</div></div>
-    </section>
-    <div class="hero-row">
-      <section class="card" aria-labelledby="gdp-title">
-        <h2 class="chart-title" id="gdp-title">Real GDP growth, 2020–2025</h2>
-        <p class="chart-sub">Annual change, % year on year. Source: DOSM, Gross Domestic Product 2025 (15 May 2026).</p>
-        <div id="chart-gdp"></div>
-        <p class="footnote">The 2020 contraction of −5.5% is the pandemic trough; growth rebounded to 9.0% in 2022, then settled at 5.2% in both 2024 and 2025.</p>
-      </section>
-      <section class="card" aria-labelledby="insights-title">
-        <h2 class="chart-title" id="insights-title">What the numbers say</h2>
-        <p class="chart-sub">Computed from the dataset on this site.</p>
-        <div id="insights"></div>
-        <p><a href="states.html">Open the State Explorer →</a></p>
-      </section>
+    <div class="kpi">
+      <div class="kpi-label">Real GDP growth</div>
+      <div class="kpi-value num">+5.2<small>%</small></div>
+      <div class="kpi-delta"><span class="up">▲</span> 2024: +5.2% · vintage 15 May 2026</div>
+      <div id="spark-gdp" aria-hidden="true"></div>
     </div>
-    <section class="card" aria-labelledby="atlas-title">
-      <h2 class="chart-title" id="atlas-title">Mini atlas — population by state, 2025</h2>
-      <p class="chart-sub">Sixteen states and federal territories. Tap a tile to open that state in the State Explorer.</p>
-      <div id="mini-cartogram"></div>
-      <p class="src">Source: DOSM / OpenDOSM, population_state (CC BY 4.0). Schematic cartogram, not a geographic map.</p>
+    <div class="kpi">
+      <div class="kpi-label">Nominal GDP</div>
+      <div class="kpi-value num">RM2.03<small>T</small></div>
+      <div class="kpi-delta">Real GDP RM1.74T · GNI/capita RM57,200</div>
+      <div class="kpi-note">Services + manufacturing: 82.5%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Inflation (CPI)</div>
+      <div class="kpi-value num">1.4<small>%</small></div>
+      <div class="kpi-delta"><span class="down">▼ −0.4 pp</span> from 1.8% in 2024</div>
+      <div id="spark-cpi" aria-hidden="true"></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Unemployment</div>
+      <div class="kpi-value num">3.0<small>%</small></div>
+      <div class="kpi-delta"><span class="down">▼ −0.2 pp</span> from 3.2% in 2024</div>
+      <div class="kpi-note">Sabah highest at 7.2% · youth 15–24: 9.6%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Absolute poverty</div>
+      <div class="kpi-value num">5.1<small>%</small></div>
+      <div class="kpi-delta"><span class="down">▼ −1.1 pp</span> from 6.2% in 2022</div>
+      <div class="kpi-note">Median income RM7,017/mo · Gini 0.390</div>
+    </div>
+  </section>
+
+  <div class="row two-col">
+    <section class="card" aria-labelledby="o1-title">
+      <h2 id="o1-title">Real GDP Growth, 2016–2025</h2>
+      <p class="sub">Annual change in real GDP at constant 2015 prices, %. The 2020 pandemic trough (−5.5%) and the 2022 rebound (+9.0%) frame the decade.</p>
+      <div id="chart-o1" class="chart-wrap"></div>
+      <p class="footnote">Source: DOSM, Gross Domestic Product 2025 (15 May 2026). 2024 revised from 5.1% to 5.2% in this vintage. Dashed line: 2025 growth of +5.2%.</p>
     </section>
-    <section aria-label="Explore the atlas">
-      <div class="navcards">
-        <a class="navcard" href="economy.html"><b>Economy</b><span>GDP, inflation, unemployment and the five sectors of 2025.</span></a>
-        <a class="navcard" href="people.html"><b>People &amp; Living</b><span>Poverty, incomes, the Gini coefficient, internet and electricity.</span></a>
-        <a class="navcard" href="states.html"><b>State Explorer</b><span>Compare all sixteen states on four indicators, with CSV export.</span></a>
-      </div>
+    <section class="card" aria-labelledby="o2-title">
+      <h2 id="o2-title">Sixteen states, one country</h2>
+      <p class="sub">Population 2025 by state (thousands). Selangor alone holds 7.41 million people — more than Sabah and Sarawak combined.</p>
+      <div id="mini-atlas"></div>
+      <p class="legend"><span><i class="sw" style="background:#dce8f5"></i>smaller</span><span><i class="sw" style="background:#244a92"></i>larger</span></p>
+      <p class="footnote">Source: DOSM Current Population Estimates 2025; OpenDOSM population_state.csv. <a href="states.html">Open the State Explorer →</a></p>
     </section>
-    <section class="card" aria-labelledby="sources-title">
-      <h2 id="sources-title">Sources</h2>
-      <p>National figures: DOSM — Current Population Estimates 2025 (31 Jul 2025); Gross Domestic Product 2025 (15 May 2026); Analysis of Annual CPI 2025 (29 Apr 2026); Labour Force Survey 2025 (26 Jun 2026); Poverty in Malaysia 2024 (8 Oct 2025). Regional data: OpenDOSM, CC BY 4.0. Full citations on the <a href="states.html#sources">State Explorer sources section</a>.</p>
+  </div>
+
+  <section class="trade-strip" aria-label="External trade 2025">
+    <div><div class="t-label">Total trade 2025</div><div class="t-value num">RM3.1T</div><div class="t-note">+6.3% — first year above RM3 trillion</div></div>
+    <div><div class="t-label">Exports</div><div class="t-value num">RM1.6T</div><div class="t-note">+6.6% · domestic RM1.2T (77.2%)</div></div>
+    <div><div class="t-label">Trade surplus</div><div class="t-value num">RM156.8B</div><div class="t-note">28th straight surplus year, since 1998</div></div>
+    <div><div class="t-label">Top 3 partners</div><div class="t-value num">42.8%</div><div class="t-note">China RM542.2B · Singapore RM402.8B · US RM365.8B</div></div>
+  </section>
+
+  <div class="row two-col" style="margin-top:16px">
+    <section class="card" aria-labelledby="glance-title">
+      <h2 id="glance-title">People at a glance</h2>
+      <p class="sub">Life expectancy 75.3 years (male 73.1, female 77.9) · total fertility rate 1.5 children per woman · 8.0% of the population is 65 or older · median age 31.3 years.</p>
+      <p>Household internet access reached <strong>97.1%</strong> in 2025 (urban 99.0%, rural 90.7%), and <strong>98.3%</strong> of individuals aged 15+ used the internet. Electricity access was <strong>99.9%</strong> in 2024. Malaysia ranks <strong>#1 of 198 countries</strong> in the Open Data Inventory 2024/25, score 90.</p>
+      <p><a href="people.html">Demography &amp; Living →</a> &nbsp;·&nbsp; <a href="economy.html">Economy &amp; Trade →</a></p>
+    </section>
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">How to read this book</h2>
+      <p class="sub">Every number carries its year. 2024 figures stay labelled 2024; nothing is silently updated to 2025.</p>
+      <p><strong>Economy &amp; Trade</strong> — growth by sector, the 11-year price series and the ASEAN comparison.<br>
+      <strong>State Explorer</strong> — all 16 states on six indicators, with a cartogram, ranked bars, a two-state comparison and CSV download.<br>
+      <strong>Data &amp; Sources</strong> — the full catalogue: publisher, release date, definition and URL for every figure, plus method notes.</p>
     </section>
   </div>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <p>SELAT ATLAS — Malaysia National Statistics Atlas, 2025 Annual Edition. Data: DOSM and OpenDOSM (CC BY 4.0). Static site; no external requests, no tracking.</p>
-  </div>
+
+<footer class="page-foot">
+  Malaysia Statbook — an independent, original work. Not affiliated with the Department of Statistics Malaysia. Data: DOSM &amp; OpenDOSM (CC BY 4.0), World Bank. <a href="sources.html">Full source catalogue</a>.
 </footer>
+
 <script src="data-national.js"></script>
 <script src="data-states.js"></script>
 <script src="sources.js"></script>
 <script src="charts.js"></script>
-<script src="state-explorer.js"></script>
 <script src="core.js"></script>
+<script>
+function initOverview() {
+  var o1 = document.getElementById("chart-o1");
+  if (o1) {
+    renderBarChart(o1, NATIONAL.gdp.series2016_2025.map(function (d) {
+      return { label: String(d.year).slice(2), value: d.v };
+    }), {
+      width: 620, height: 250, ymin: -6, ymax: 10, valueDecimals: 1,
+      benchmark: { value: 5.2, label: "2025: +5.2%" },
+      colorFn: function (v) { return v < 0 ? CHART_COLORS.red : CHART_COLORS.cobalt; },
+      ariaLabel: "Real GDP growth 2016 to 2025, percent"
+    });
+  }
+  var atlas = document.getElementById("mini-atlas");
+  if (atlas) {
+    var vals = STATES.map(function (s) { return s.population; });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var grid = document.createElement("div");
+    grid.className = "tile-grid";
+    var placed = {};
+    STATES.forEach(function (s) { placed[s.gy * 6 + s.gx] = s; });
+    for (var row = 0; row < 5; row++) {
+      for (var col = 0; col < 6; col++) {
+        var s = placed[row * 6 + col];
+        if (!s) { grid.appendChild(document.createElement("span")); continue; }
+        var t = (s.population - min) / (max - min);
+        var a = document.createElement("a");
+        a.className = "tile";
+        a.href = "states.html";
+        a.style.textDecoration = "none";
+        a.style.display = "block";
+        a.style.background = t > 0.66 ? "#244a92" : t > 0.33 ? "#7fa8d9" : "#dce8f5";
+        a.style.color = t > 0.66 ? "#ffffff" : "#16233a";
+        a.innerHTML = '<span class="t-code">' + s.code + '</span><br>' +
+          '<span class="t-name">' + s.name + '</span><br>' +
+          '<span class="t-val">' + s.population.toFixed(1) + "k</span>";
+        a.title = s.name + " — population 2025: " + s.population.toFixed(1) + " thousand";
+        grid.appendChild(a);
+      }
+    }
+    atlas.appendChild(grid);
+  }
+  var sg = document.getElementById("spark-gdp");
+  if (sg) { renderSparkline(sg, NATIONAL.gdp.series2016_2025.map(function (d) { return d.v; }), { width: 150, height: 28 }); }
+  var sc = document.getElementById("spark-cpi");
+  if (sc) { renderSparkline(sc, NATIONAL.cpi.series2015_2025.map(function (d) { return d.v; }), { width: 150, height: 28 }); }
+}
+document.addEventListener("DOMContentLoaded", initOverview);
+</script>
 </body>
 </html>

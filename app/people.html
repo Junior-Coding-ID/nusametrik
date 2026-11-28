@@ -3,92 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>People &amp; Living — SELAT ATLAS</title>
-<meta name="description" content="Living standards in Malaysia: poverty, household income, inequality, internet access and electricity. SELAT ATLAS, data from DOSM.">
+<title>Demography &amp; Living · Malaysia Statbook</title>
+<meta name="description" content="Malaysia's people in 2025: age structure, life expectancy, fertility, births and deaths, internet access and electricity.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="people">
-<a class="skip" href="#main">Skip to content</a>
+<body>
 <header class="masthead">
-  <div class="wrap masthead-in">
-    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="30" height="30"><span>SELAT ATLAS<small>MALAYSIA NATIONAL STATISTICS ATLAS</small></span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
-    <nav class="mainnav" id="mainnav" aria-label="Main navigation">
-      <a href="index.html">Overview</a>
-      <a href="economy.html">Economy</a>
-      <a href="people.html" aria-current="page">People &amp; Living</a>
-      <a href="states.html">State Explorer</a>
-    </nav>
+  <div class="masthead-inner">
+    <span class="brand-mark"><img src="logo.svg" alt="" width="32" height="32"></span>
+    <span class="brand-name">MALAYSIA <span class="stat">STATBOOK</span></span>
+    <span class="brand-sub">National Statistics Portal · 2025 Annual Edition</span>
+    <span class="masthead-spacer"></span>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">☰</button>
   </div>
 </header>
-<main id="main">
-  <div class="wrap">
-    <div class="page-head">
-      <span class="edition">2025 Annual Edition</span>
-      <h1>People &amp; Living</h1>
-      <p class="lede">Poverty fell to 5.1% in 2024, median household income reached RM7,017 a month, and 97.1% of households were online in 2025.</p>
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <div class="mainnav-inner">
+    <a href="index.html">Overview</a>
+    <a href="economy.html">Economy &amp; Trade</a>
+    <a href="states.html">State Explorer</a>
+    <a href="people.html">Demography &amp; Living</a>
+    <a href="sources.html">Data &amp; Sources</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="page-head">
+    <p class="eyebrow">Chapter 4 · Demography &amp; Living</p>
+    <h1>Demography &amp; Living — 2025</h1>
+    <p class="lede">An ageing nation of 34.2 million: 8.0% are 65 or older, fertility has fallen to 1.5, and life expectancy has reached 75.3 years — while 98.3% of people aged 15+ are online.</p>
+    <p class="meta-line">Sources: DOSM Population Estimates 2025 · Life Tables 2025 · Vital Statistics 2026 · ICT Survey 2025</p>
+  </div>
+
+  <section class="kpi-grid four" aria-label="Demography key indicators">
+    <div class="kpi">
+      <div class="kpi-label">Population</div>
+      <div class="kpi-value num">34.2<small>M</small></div>
+      <div class="kpi-delta">30.9M citizens (90.1%) · 3.38M non-citizens</div>
+      <div class="kpi-note">Median age 31.3 years</div>
     </div>
-    <section class="kpis" aria-label="Key living-standard indicators">
-      <div class="kpi accent"><div class="k-label">Poverty rate</div><div class="k-value num">5.1%</div><div class="k-detail">2024, households · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Median household income</div><div class="k-value num">RM7,017</div><div class="k-detail">per month, 2024 · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Household internet</div><div class="k-value num">97.1%</div><div class="k-detail">2025 · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Individual internet use</div><div class="k-value num">98.3%</div><div class="k-detail">2025, aged 15+ · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Gini coefficient</div><div class="k-value num">0.390</div><div class="k-detail">2024 · DOSM</div></div>
-      <div class="kpi"><div class="k-label">Electricity access</div><div class="k-value num">99.9%</div><div class="k-detail">2024 · DOSM</div></div>
-    </section>
-    <div class="two-col">
-      <section class="card" aria-labelledby="poverty-title">
-        <h2 class="chart-title" id="poverty-title">Poverty fell</h2>
-        <p class="chart-sub">Absolute household poverty, %. Source: DOSM, Poverty in Malaysia 2024 (8 Oct 2025).</p>
-        <div id="chart-poverty-slope"></div>
-        <p class="footnote">Poverty fell 1.1 percentage points, from 6.2% in 2022 to 5.1% in 2024, for households in the official Malaysian-citizen statistical coverage.</p>
-      </section>
-      <section class="card" aria-labelledby="gini-title">
-        <h2 class="chart-title" id="gini-title">Inequality narrowed</h2>
-        <p class="chart-sub">Gini coefficient, 0–1 scale. Source: DOSM, Income Inequality 2024 (8 Oct 2025).</p>
-        <div id="chart-gini-slope"></div>
-        <p class="footnote">The Gini coefficient fell 0.014, from 0.404 in 2022 to 0.390 in 2024. Gini is a 0–1 index, not a percent.</p>
-      </section>
+    <div class="kpi">
+      <div class="kpi-label">Life expectancy</div>
+      <div class="kpi-value num">75.3<small> yrs</small></div>
+      <div class="kpi-delta"><span class="up">▲ +0.4</span> from 74.9 in 2024</div>
+      <div class="kpi-note">Male 73.1 · female 77.9 years</div>
     </div>
-    <section class="card" aria-labelledby="internet-title">
-      <h2 class="chart-title" id="internet-title">The urban–rural internet gap</h2>
-      <p class="chart-sub">Households with internet access, 2025. Source: DOSM, ICT Use and Access by Individuals and Households Survey Report 2025 (23 Apr 2026).</p>
-      <div id="chart-internet-dumbbell"></div>
-      <p class="footnote">Urban households 99.0%, rural 90.7% — a gap of 8.3 percentage points; national household figure 97.1%. Individual internet use (98.3%) counts people aged 15+ who used the internet in the last 3 months — a different measure, never merged.</p>
-    </section>
-    <section class="card" aria-labelledby="electricity-title">
-      <h2 class="chart-title" id="electricity-title">Electricity access, 2024</h2>
-      <p class="chart-sub">Dwellings with electricity access, %. Source: DOSM, Basic Amenities Survey Report 2024 (24 Dec 2025).</p>
-      <div id="chart-electricity"></div>
-      <p class="footnote">Near-universal: 99.9% nationally, 100.0% urban, 99.4% rural.</p>
-    </section>
-    <section class="card" aria-labelledby="living-table-title">
-      <h2 id="living-table-title">Living standards at a glance</h2>
-      <table class="data">
-        <thead><tr><th>Measure</th><th class="num">Value</th><th class="num">Year</th><th>Publication</th></tr></thead>
+    <div class="kpi">
+      <div class="kpi-label">Fertility rate (TFR)</div>
+      <div class="kpi-value num">1.5</div>
+      <div class="kpi-delta"><span class="down">▼ −0.1</span> from 1.6 in 2024</div>
+      <div class="kpi-note">Malay 1.9 · Chinese 0.7 · Terengganu 2.5 highest</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Internet use (15+)</div>
+      <div class="kpi-value num">98.3<small>%</small></div>
+      <div class="kpi-delta"><span class="up">▲ +0.3 pp</span> from 98.0% in 2024</div>
+      <div class="kpi-note">Household access 97.1% · mobile use 99.6%</div>
+    </div>
+  </section>
+
+  <div class="row two-col">
+    <section class="card" aria-labelledby="p1-title">
+      <h2 id="p1-title">P1 · An ageing population</h2>
+      <p class="sub">Age structure, 2025. Twelve of the sixteen states are already ageing societies (7% or more aged 65+); Perak leads at 10.3%.</p>
+      <div id="chart-p1" class="chart-wrap"></div>
+      <table class="data" style="margin-top:10px">
         <tbody>
-          <tr><td>Absolute household poverty</td><td class="num">5.1%</td><td class="num">2024</td><td>Poverty in Malaysia 2024 — 8 Oct 2025</td></tr>
-          <tr><td>Median gross household income</td><td class="num">RM7,017 / month</td><td class="num">2024</td><td>Household Income Survey Report — 8 Oct 2025</td></tr>
-          <tr><td>Gini coefficient</td><td class="num">0.390</td><td class="num">2024</td><td>Income Inequality 2024 — 8 Oct 2025</td></tr>
-          <tr><td>Household internet access</td><td class="num">97.1%</td><td class="num">2025</td><td>ICT Survey Report 2025 — 23 Apr 2026</td></tr>
-          <tr><td>Individual internet use (15+)</td><td class="num">98.3%</td><td class="num">2025</td><td>ICT Survey Report 2025 — 23 Apr 2026</td></tr>
-          <tr><td>Electricity access</td><td class="num">99.9%</td><td class="num">2024</td><td>Basic Amenities Survey Report — 24 Dec 2025</td></tr>
+          <tr><td>Median age</td><td class="num"><strong>31.3 years</strong></td><td class="num">2024: 30.9</td></tr>
+          <tr><td>Dependency ratio</td><td class="num"><strong>42.1</strong></td><td class="num">young 30.7 · old 11.4</td></tr>
+          <tr><td>Sex ratio</td><td class="num"><strong>110 males / 100 females</strong></td><td></td></tr>
+          <tr><td>Oldest state (65+ share)</td><td class="num"><strong>Perak 10.3%</strong></td><td class="num">Putrajaya lowest, 2.1%</td></tr>
         </tbody>
       </table>
-      <p class="src">Median income is a household figure, not an individual wage; poverty is a share of households. 2024 figures stay labelled 2024 in this 2025 Annual Edition.</p>
+      <p class="footnote">Source: DOSM Current Population Estimates 2025; 65+ shares by state computed from OpenDOSM population_state.csv (see State Explorer).</p>
+    </section>
+    <section class="card" aria-labelledby="p2-title">
+      <h2 id="p2-title">P2 · Living longer, fewer births</h2>
+      <p class="sub">Life expectancy at birth, 2025: 75.3 years overall — 73.1 for men, 77.9 for women, a 4.8-year gap. Selangor records the highest life expectancy; Terengganu the lowest.</p>
+      <table class="data">
+        <tbody>
+          <tr><td>Life expectancy, 2023 → 2025</td><td class="num">74.0 → <strong>75.3 years</strong></td></tr>
+          <tr><td>Live births, 2025</td><td class="num"><strong>396,175</strong></td><td class="num">−4.5% on 2024</td></tr>
+          <tr><td>Crude birth rate</td><td class="num"><strong>11.6</strong> per 1,000</td><td class="num">2024: 12.2</td></tr>
+          <tr><td>Deaths, 2025</td><td class="num"><strong>199,807</strong></td><td class="num">+0.4% on 2024</td></tr>
+          <tr><td>Crude death rate</td><td class="num"><strong>5.8</strong> per 1,000</td><td class="num">unchanged</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:14px">Fertility by ethnic group, 2025</h3>
+      <div id="chart-tfr" class="chart-wrap"></div>
+      <p class="footnote">Source: DOSM Vital Statistics, Malaysia, 2026 (2025 data); DOSM Abridged Life Tables 2025. By state, Terengganu has the highest TFR (2.5), followed by Kelantan (2.3) and Pahang (1.8); Pulau Pinang is lowest (1.1).</p>
+    </section>
+  </div>
+
+  <div class="row two-col">
+    <section class="card" aria-labelledby="p3-title">
+      <h2 id="p3-title">P3 · Almost everyone is online</h2>
+      <p class="sub">Internet access and use, 2025, %. Household access and individual use are two different measures — kept apart here.</p>
+      <div id="chart-p3" class="chart-wrap"></div>
+      <p class="footnote">Source: DOSM ICT Use and Access by Individuals and Households Survey Report 2025 (23 Apr 2026). Household access: 97.1% (2024: 96.8%). Individual use, age 15+: 98.3% (2024: 98.0%). Computer use 81.5%; mobile phone use 99.6%.</p>
+    </section>
+    <section class="card" aria-labelledby="p4-title">
+      <h2 id="p4-title">P4 · Homes, power and density</h2>
+      <p class="sub">Electricity access, 2024: 99.9% of households (urban 100.0%, rural 99.4%).</p>
+      <table class="data">
+        <tbody>
+          <tr><td>Electricity access, households 2024</td><td class="num"><strong>99.9%</strong></td></tr>
+          <tr><td>Electricity, urban / rural</td><td class="num">100.0% / 99.4%</td></tr>
+          <tr><td>Household internet, urban / rural 2025</td><td class="num">99.0% / 90.7%</td></tr>
+          <tr><td>Urban–rural internet gap</td><td class="num"><strong>8.3 pp</strong></td></tr>
+          <tr><td>Population density — W.P. Kuala Lumpur</td><td class="num"><strong>8,546 / km²</strong></td></tr>
+          <tr><td>Population density — Sarawak</td><td class="num"><strong>20 / km²</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="footnote">Density = DOSM 2025 population ÷ official land area (Kuala Lumpur 243 km²; Sarawak 124,450 km²). Sources: DOSM Basic Amenities Survey Report 2024; DOSM ICT Survey Report 2025.</p>
     </section>
   </div>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <p>SELAT ATLAS — Malaysia National Statistics Atlas, 2025 Annual Edition. Data: DOSM and OpenDOSM (CC BY 4.0). Static site; no external requests, no tracking.</p>
-  </div>
+
+<footer class="page-foot">
+  Malaysia Statbook — an independent, original work. Not affiliated with the Department of Statistics Malaysia. Data: DOSM &amp; OpenDOSM (CC BY 4.0). <a href="sources.html">Full source catalogue</a>.
 </footer>
+
 <script src="data-national.js"></script>
 <script src="data-states.js"></script>
 <script src="sources.js"></script>
 <script src="charts.js"></script>
-<script src="state-explorer.js"></script>
 <script src="core.js"></script>
+<script>
+function initPeople() {
+  var p1 = document.getElementById("chart-p1");
+  if (p1) {
+    renderDonut(p1, [
+      { label: "Aged 0–14", value: NATIONAL.ageStructure.age014, color: CHART_COLORS.sky },
+      { label: "Aged 15–64", value: NATIONAL.ageStructure.age1564, color: CHART_COLORS.cobalt },
+      { label: "Aged 65+", value: NATIONAL.ageStructure.age65plus, color: CHART_COLORS.amber }
+    ], { width: 460, height: 170, centerTop: "8.0%", centerBottom: "aged 65+", ariaLabel: "Age structure 2025, percent" });
+  }
+  var tfr = document.getElementById("chart-tfr");
+  if (tfr) {
+    renderHBarChart(tfr, NATIONAL.vital.tfrByEthnic.slice().sort(function (a, b) { return b.v - a.v; }).map(function (d) {
+      return { label: d.name, value: d.v };
+    }), {
+      width: 520, barH: 24, gap: 10, labelW: 140, valueDecimals: 1,
+      benchmark: 1.5, benchmarkLabel: "National 1.5",
+      ariaLabel: "Total fertility rate by ethnic group 2025"
+    });
+  }
+  var p3 = document.getElementById("chart-p3");
+  if (p3) {
+    renderHBarChart(p3, [
+      { label: "Individuals 15+ (use)", value: 98.3 },
+      { label: "Households, urban", value: 99.0 },
+      { label: "Households, national", value: 97.1 },
+      { label: "Households, rural", value: 90.7 }
+    ], {
+      width: 520, barH: 28, gap: 12, labelW: 170, valueDecimals: 1,
+      ariaLabel: "Internet access and use 2025, percent"
+    });
+  }
+}
+document.addEventListener("DOMContentLoaded", initPeople);
+</script>
 </body>
 </html>
